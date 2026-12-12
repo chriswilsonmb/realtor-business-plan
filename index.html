@@ -619,7 +619,7 @@ $('download').onclick=async()=>{
   const blob=buildPdf(M).output('blob');
   if(DL){try{await DL.save({filename:fn,data:blob});toast('Plan saved.');return}catch(e){return}}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
-  $('dlNote').textContent='If nothing downloaded, your browser may be blocking downloads from this page.';
+  if(window.top!==window)$('dlNote').textContent='If nothing downloaded, your browser may be blocking downloads from this page.';
 };
 const clearRow=()=>{$('clearRow').innerHTML='<span>Your answers are saved in this browser only.</span><button type="button" id="clearAsk">Clear my answers</button>';$('clearAsk').onclick=askClear};
 function askClear(){$('clearRow').innerHTML='<span>Clear every answer and start a blank plan? This cannot be undone.</span><button type="button" class="yes" id="clearYes">Yes, clear everything</button><button type="button" id="clearNo">Keep my plan</button>';$('clearYes').onclick=()=>{clearRow();wipe()};$('clearNo').onclick=clearRow}
