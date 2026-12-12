@@ -89,6 +89,8 @@ td .note{margin-top:2px;font-size:13px}
 .paper .pr{font-weight:600;margin-top:10px}
 .paper .pf{border-top:1px solid #e3e6de;padding:14px 26px;font-size:12px;color:#5f5b5c}
 .paper .hero{margin:20px 0 6px}
+.paper .blank span{font-size:13px;color:#8b8889;font-style:italic}
+.paper .blank i{display:block;border-bottom:1px solid #d6dbcf;height:26px}
 .out{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:4px;min-height:44px;font-weight:600}
 .note{font-size:14px;color:var(--soft);margin-top:4px}
 .callout{border-left:5px solid var(--g);background:var(--gsoft);padding:12px 16px;margin:16px 0;font-size:15px}
@@ -306,7 +308,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <section class="step" data-title="Your plan">
   <div class="kicker">Step 7</div>
   <h2>Your plan, ready to keep</h2>
-  <p>This is exactly what your PDF will contain. Anything you left blank is left out. Go back to any step to change it.</p>
+  <p>This is exactly what your PDF will contain: your numbers, your 1-3-5, your support and your commitments. Anything left blank gets lines to write in by hand. Go back to any step to change it.</p>
   <div class="dl noprint"><p>Download it, print it, and put it somewhere you will see it every Monday.</p><button type="button" class="btn go" id="download">Download my plan (PDF)</button></div>
   <div class="note" id="dlNote"></div>
   <div id="preview"></div>
@@ -336,20 +338,22 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='realtor-plan-2027-v2';
+const KEY='realtor-plan-2027-v3';
 const TYPES=[['det','Detached',1767800,29],['twn','Townhouse',986000,21],['apt','Apartment or condo',663600,50],['oth','Other: land, presale, recreational',0,0]];
 const MIX=[['mx_sphere','Sphere of influence'],['mx_past','Past clients and referrals'],['mx_open','Open houses'],['mx_online','Online and portal leads'],['mx_farm','Farming and prospecting'],['mx_social','Own marketing and social']];
 const BUCKETS=[['lic','Licensing and compliance',['Licence and BCFSA fees','Board and association dues','Errors and omissions insurance']],['mkt','Marketing',['Advertising and online','Print, signs and mailers','Website and social']],['car','Vehicle and travel',['Car payment or lease','Fuel, insurance and parking']],['tech','Tech and office',['Phone and data','CRM and software','Office and supplies']],['team','Team',['Assistant or transaction coordinator']],['care','Client care',['Closing gifts','Client events']],['edu','Professional development',['Courses and coaching','Conferences']],['per','Listing costs, per listing',['Photos and video','Staging','Signage and other']]];
 const COMMIT=['Review my pipeline every Monday morning','Call five past clients every week','Offer every past client an annual home value review','Send a monthly market update to my whole database','Check in with each referral partner once a quarter','Have every buyer\'s financing reviewed by a mortgage professional before we write an offer','Hold an open house at least twice a month'];
 const LISTS={obst:[['a','Obstacle','text'],['b','Who or what removes it','text']],team:[['a','Name','text'],['b','Role','text'],['c','The one number they own','text']],acct:[['a','Name','text'],['b','Email','email'],['c','How often you meet','text']],own:[['a','Commitment','text']]};
 const AUTO=['lmix','c_appt','c_sold','c_buy','c_fell','c_src',...TYPES.flatMap(([k])=>['m_'+k,'p_'+k,'k_'+k])];
-const SAMPLE={name:'',ly_listings:8,ly_buyers:10,ly_volume:18400000,ly_gci:249000,ly_det:4,ly_twn:5,ly_apt:9,ly_oth:0,ly_appts:16,ly_taken:10,ly_consults:20,ly_db:350,ly_sources:6,ly_fell:1,mx_sphere:30,mx_past:30,mx_open:10,mx_online:15,mx_farm:5,mx_social:10,r1:3.22,r2:1.15,split:20,cap:25000,desk:0,txfee:250,rf_share:10,rf_rate:25,goal:180000,pending:2,tax:30,weeks:48,c_conv:10,touch:12,lag:12};
+const SAMPLE={name:'',ly_listings:8,ly_buyers:10,ly_volume:18400000,ly_gci:249000,ly_det:4,ly_twn:5,ly_apt:9,ly_oth:0,ly_appts:16,ly_taken:10,ly_consults:20,ly_db:350,ly_sources:6,ly_fell:1,mx_sphere:30,mx_past:30,mx_open:10,mx_online:15,mx_farm:5,mx_social:10,r1:3.22,r2:1.15,split:20,cap:25000,desk:0,txfee:250,rf_share:10,rf_rate:25,goal:180000,pending:2,tax:30,weeks:48,c_conv:10,touch:12,lag:12,why:'To take two full weeks off with my family and stop worrying about the slow months',checkin:'Friday, 8:00 am',reviews:'March, June, September, December'};
 const SAMPLECOST={lic:[1500,1500,500],mkt:[6000,3000,3000],car:[6000,3000],tech:[1200,1200,600],team:[6000],care:[2000,1000],edu:[1500,1000],per:[800,500,200]};
 const BLANK={weeks:48,c_conv:10,touch:12,lag:12};
 const blankList=k=>[Object.fromEntries(LISTS[k].map(([f])=>[f,'']))];
+const SAMPLEPLAN={prios:[{t:'Past clients and sphere',n:'8',s:['Call five past clients every week','Annual home value review for every past client','Two client appreciation events','Monthly market update to the database','']},{t:'Listings in my farm area',n:'6',s:['Door-knock 50 homes every second Saturday','Quarterly just-sold mailer','Open house every other weekend','','']},{t:'Referral partners',n:'6',s:['Coffee with one partner every week','Quarterly check-in with each partner','Send every partner a monthly market note','','']}],lists:{obst:[{a:'Admin and paperwork eat my prospecting time',b:'A part-time transaction coordinator from March'}],team:[{a:'',b:'Transaction coordinator',c:'Files closed with no missed dates'},{a:'',b:'Mortgage professional',c:'Every buyer reviewed before an offer'}],acct:[{a:'Business coach',b:'',c:'Every Friday'}],own:[{a:'No showings on Sunday afternoons'}]},checks:[0,1,3,5]};
 function fresh(sample){
   const costs=[];BUCKETS.forEach(([b,,ls])=>ls.forEach((l,i)=>costs.push({b,l,a:sample?SAMPLECOST[b][i]:'',c:false})));
-  return{v:Object.assign({},sample?SAMPLE:BLANK),man:{},mode:'c',checks:[],costs,prios:[0,1,2].map(()=>({t:'',n:'',s:['','','','','']})),lists:{obst:blankList('obst'),team:blankList('team'),acct:blankList('acct'),own:blankList('own')},step:0,sample:!!sample};
+  const base={v:Object.assign({},sample?SAMPLE:BLANK),man:{},mode:'c',checks:[],costs,prios:[0,1,2].map(()=>({t:'',n:'',s:['','','','','']})),lists:{obst:blankList('obst'),team:blankList('team'),acct:blankList('acct'),own:blankList('own')},step:0,sample:!!sample};
+  return sample?Object.assign(base,JSON.parse(JSON.stringify(SAMPLEPLAN))):base;
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
@@ -536,74 +540,92 @@ const mil=x=>x>=1e6?'$'+(x/1e6).toLocaleString('en-CA',{maximumFractionDigits:1}
 const rate=(v,wk)=>v/wk>=1?[num(v/wk,1),'a week']:[num(v/12,1),'a month'];
 function weekly(F){return[[F.convs,'conversations'],[F.appts,'listing appointments'],[F.cons,'buyer consultations']].map(([v,l])=>{const[a,b]=rate(v,F.wk);return[a,`${l} ${b}`]})}
 function model(){
-  const P=plan(),r=P.r,F=funnel(P),w=P.w,nm=(S.v.name||'').trim(),why=(S.v.why||'').trim().replace(/\.$/,'');
+  const P=plan(),r=P.r,F=funnel(P),w=P.w,nm=(S.v.name||'').trim(),whyRaw=(S.v.why||'').trim(),why=whyRaw.replace(/\.$/,'');
   const M={name:nm,mode:S.mode==='s'?'stretch':'committed',goal:P.goal,r,F,w};
   if(!r)return M;
-  const taxA=r.net*n('tax')/100;
-  M.parts=[[`${nm?nm+', in':'In'} 2027 I will close `,0],[`${num(r.k)} ends`,1],[', about ',0],[$$(r.k*w.price),1],[' in volume and ',0],[`${$$(r.g)} in GCI`,1],[', to take home ',0],[$$(r.net),1],[' before tax',0],[why?', because '+why:'',0],['.',0]];
+  const taxA=r.net*n('tax')/100,pc=x=>num(n(x),1)+'%';
+  M.parts=[[`${nm?nm+', in':'In'} 2027 I will close `,0],[`${num(r.k)} ends`,1],[', about ',0],[$$(r.k*w.price),1],[' in volume and ',0],[`${$$(r.g)} in GCI`,1],[', to take home ',0],[$$(r.net),1],[' before tax',0],[why?', because '+why.charAt(0).toLowerCase()+why.slice(1):'',0],['.',0]];
   M.statement=M.parts.map(x=>x[0]).join('');
   M.figs=[['Ends to close',num(r.k)],['Gross commission',$$(r.g)],['Sales volume',mil(r.k*w.price)],['After tax',$$(r.net-taxA)]];
   M.weekly=weekly(F);
-  M.money=[['Gross commission (GCI)',$$(r.g)],['Referral fees paid out','-'+$$(r.ref)],['Paid to your brokerage','-'+$$(r.br+r.fees)],['Business costs, including listing costs','-'+$$(r.fixed+r.prep)],['Take-home, before tax',$$(r.net),1],[`Set aside for tax and CPP (${num(n('tax'))}%)`,`${$$(taxA)}, or ${$$(taxA/12)} a month`],['Yours to spend, after tax',$$(r.net-taxA),1]];
-  M.mix=w.W.filter(x=>x.w>0).map(x=>[x.l,num(r.k*x.w,1),$$(x.p),$$(x.c)]);
-  M.funnel=[['Ends already firm',num(F.pend)],['New ends to close',num(F.NEW)],['Listings to take',num(F.taken,1)],['Listing appointments',num(F.appts,1)],['Buyer consultations',num(F.cons,1)],['Conversations',num(F.convs)]];
-  M.prios=S.prios.filter(q=>q.t||q.s.some(Boolean)).map(q=>({t:q.t||'Untitled priority',n:q.n,s:q.s.filter(Boolean)}));
-  M.obst=S.lists.obst.filter(o=>o.a).map(o=>o.a+(o.b?` (removed by: ${o.b})`:''));
-  M.team=S.lists.team.filter(o=>o.a||o.b).map(o=>[o.a,o.b].filter(Boolean).join(', ')+(o.c?`: owns ${o.c}`:''));
-  M.acct=S.lists.acct.filter(o=>o.a).map(o=>o.a+(o.c?`, ${o.c}`:'')).concat(S.v.checkin?[`Weekly check-in: ${S.v.checkin}`]:[],S.v.reviews?[`Quarterly reviews: ${S.v.reviews}`]:[]);
-  M.commits=S.checks.slice().sort((a,b)=>a-b).map(i=>COMMIT[i]).concat(S.lists.own.filter(o=>o.a).map(o=>o.a));
+  const refN=F.NEW*n('mx_past')/100,src=n('c_src')>0?Math.ceil(refN/n('c_src')):0;
+  const L=(o,f)=>o.map(f).filter(Boolean);
+  M.sections=[
+    {h:'Why this number',t:'text',d:whyRaw,blank:'Step 3'},
+    {h:'Your activity targets',t:'boxes',d:M.weekly},
+    {h:'The year in numbers',t:'rows',d:[['Ends already firm',num(F.pend)],['New ends to close',num(F.NEW)],['Listing ends / buyer ends',`${num(F.LS,1)} / ${num(F.BS,1)}`],['Listings to take',num(F.taken,1)],['Listing appointments',num(F.appts,1)],['Buyer consultations',num(F.cons,1)],['Conversations',num(F.convs)]]},
+    {h:'How the money works',t:'rows',d:[['Gross commission (GCI)',$$(r.g)],['Referral fees paid out','-'+$$(r.ref)],['Paid to your brokerage','-'+$$(r.br+r.fees)],['Business costs, including listing costs','-'+$$(r.fixed+r.prep)],['Take-home, before tax',$$(r.net),1],[`Set aside for tax and CPP (${num(n('tax'))}%)`,`${$$(taxA)}, or ${$$(taxA/12)} a month`],['Yours to spend, after tax',$$(r.net-taxA),1]]},
+    {h:'Ends by property type',t:'mix',d:w.W.filter(x=>x.w>0).map(x=>[x.l,num(r.k*x.w,1),$$(x.p),$$(x.c)])},
+    {h:'1-3-5: three priorities, five actions each',t:'prios',d:S.prios.filter(q=>q.t||q.s.some(Boolean)).map(q=>({t:q.t||'Untitled priority',n:q.n,s:q.s.filter(Boolean)})),blank:'Step 4'},
+    {h:'Obstacles, and what removes them',t:'list',d:L(S.lists.obst,o=>o.a&&o.a+(o.b?`. Removed by: ${o.b}`:'')),blank:'Step 6'},
+    {h:'Team, and the number each person owns',t:'list',d:L(S.lists.team,o=>(o.a||o.b)&&[o.a,o.b].filter(Boolean).join(', ')+(o.c?`. Owns: ${o.c}`:'')),blank:'Step 6'},
+    {h:'Accountability',t:'list',d:L(S.lists.acct,o=>o.a&&o.a+(o.b?` (${o.b})`:'')+(o.c?`, ${o.c}`:'')).concat(S.v.checkin?[`Weekly check-in: ${S.v.checkin}`]:[],S.v.reviews?[`Quarterly reviews: ${S.v.reviews}`]:[]),blank:'Step 6'},
+    {h:'Commitments',t:'list',d:S.checks.slice().sort((a,b)=>a-b).map(i=>COMMIT[i]).concat(L(S.lists.own,o=>o.a)),blank:'Step 6'},
+    {h:'Referral sources and database',t:'rows',d:[['New ends expected from past clients and referrals',num(refN,1)],['Ends per referral source per year',num(n('c_src'),1)],['Active referral sources needed',`${num(src)} (last year ${num(n('ly_sources'))})`],['Database touches per week',num(n('ly_db')*n('touch')/F.wk)]]},
+    {h:'Your assumptions',t:'rows',d:[['Commission: first $100,000 / balance',`${num(n('r1'),2)}% / ${num(n('r2'),2)}%`],['Share of ends that are listings',pc('lmix')],['Brokerage split / annual cap',`${pc('split')} / ${n('cap')?$$(n('cap')):'no cap'}`],['Desk fee / transaction fee',`${$$(n('desk'))} a month / ${$$(n('txfee'))} a deal`],['Referral fees: share of ends / fee',`${pc('rf_share')} / ${pc('rf_rate')}`],['Appointments that become listings',pc('c_appt')],['Listings that sell',pc('c_sold')],['Buyer consultations that close',pc('c_buy')],['Accepted deals that collapse',pc('c_fell')],['Conversations per appointment',num(n('c_conv'),1)],['Working weeks',num(n('weeks'))]]},
+    {h:'Business costs by bucket',t:'rows',d:BUCKETS.map(([b,l])=>[l,$$(costSum(b))+(b==='per'?' per listing':'')]).concat([['Fixed costs for the year',$$(r.fixed),1]])},
+    {h:'Where you are starting from: 2026',t:'rows',d:[['Ends closed (listing / buyer)',`${num(lyEnds())} (${num(n('ly_listings'))} / ${num(n('ly_buyers'))})`],['Sales volume',$$(n('ly_volume'))],['GCI',$$(n('ly_gci'))],['People in your database',num(n('ly_db'))]]},
+    {h:'Where your 2026 deals came from',t:'rows',d:MIX.filter(([id])=>n(id)).map(([id,l])=>[l,num(n(id))+'%'])}
+  ];
   return M;
 }
 function heroHTML(M){
   return `<div class="k">Your 2027 commitment, ${M.mode}</div><div class="num">${$$(M.r.net)}</div><p>${M.parts.map(([t,b])=>b?`<strong>${esc(t)}</strong>`:esc(t)).join('')}</p><div class="figs">${M.figs.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
 }
 const ul=(a,tag='ul')=>`<${tag}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`;
+const isEmpty=s=>(s.t==='text'&&!s.d)||(Array.isArray(s.d)&&!s.d.length);
 function paperHTML(M){
   const head=`<div class="ph"><div><b>2027 Business Plan</b><span>${esc(M.name||'Your name goes here')}</span></div><div class="pc"><strong>Chris Wilson, Mortgage Broker</strong><br>BRX Mortgage<br>(604) 841-9492<br>chris@chriswilsonmb.com</div></div>`;
   if(!M.r)return `<div class="paper">${head}<div class="pb"><p style="margin:20px 0">Add your numbers in steps 1 to 3 and your plan appears here.</p></div></div>`;
-  const tbl=(R)=>`<table><tbody>${R.map(([a,b,bold])=>`<tr${bold?' class="b"':''}><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
+  const tbl=R=>`<div class="scroll"><table><tbody>${R.map(([a,b,bold])=>`<tr${bold?' class="b"':''}><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
   let h=`<div class="hero">${heroHTML(M)}</div>`;
-  h+=`<h4>Your activity targets</h4><div class="pfigs">${M.weekly.map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
-  h+=`<h4>The year in numbers</h4>${tbl(M.funnel)}`;
-  h+=`<h4>How the money works</h4>${tbl(M.money)}`;
-  if(M.mix.length)h+=`<h4>Ends by property type</h4><div class="scroll"><table><thead><tr><th>Type</th><th>Ends</th><th>Avg price</th><th>Per end</th></tr></thead><tbody>${M.mix.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  if(M.prios.length)h+=`<h4>1-3-5</h4>${M.prios.map((q,i)=>`<div class="pr">${i+1}. ${esc(q.t)}${q.n?` (${esc(q.n)} ends)`:''}</div>${q.s.length?ul(q.s,'ol'):''}`).join('')}`;
-  if(M.obst.length)h+=`<h4>Obstacles</h4>${ul(M.obst)}`;
-  if(M.team.length)h+=`<h4>Team</h4>${ul(M.team)}`;
-  if(M.acct.length)h+=`<h4>Accountability</h4>${ul(M.acct)}`;
-  if(M.commits.length)h+=`<h4>Commitments</h4>${ul(M.commits)}`;
+  M.sections.forEach(s=>{
+    if(s.t==='mix'&&!s.d.length)return;
+    h+=`<h4>${esc(s.h)}</h4>`;
+    if(isEmpty(s)){h+=`<div class="blank"><span>Left blank. Fill it in at ${s.blank}, or write it in here.</span><i></i><i></i><i></i></div>`;return}
+    if(s.t==='text')h+=`<p style="margin:4px 0">${esc(s.d)}</p>`;
+    else if(s.t==='boxes')h+=`<div class="pfigs">${s.d.map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+    else if(s.t==='rows')h+=tbl(s.d);
+    else if(s.t==='mix')h+=`<div class="scroll"><table><thead><tr><th>Type</th><th>Ends</th><th>Avg price</th><th>Per end</th></tr></thead><tbody>${s.d.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    else if(s.t==='prios')h+=s.d.map((q,i)=>`<div class="pr">${i+1}. ${esc(q.t)}${q.n?` (${esc(q.n)} ends)`:''}</div>${q.s.length?ul(q.s,'ol'):''}`).join('');
+    else h+=ul(s.d);
+  });
   return `<div class="paper">${head}<div class="pb">${h}</div><div class="pf">Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.</div></div>`;
 }
+const latin=t=>String(t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/×/g,'x').replace(/[^\x00-\xFF]/g,'');
 function buildPdf(M){
   const d=new window.jspdf.jsPDF({unit:'pt',format:'letter'});
   const W=612,H=792,X=48,CW=W-2*X,CH=[36,32,33],GR=[151,202,61],GY=[95,91,92];
   let y=0;
-  const need=h=>{if(y+h>H-56){d.addPage();y=56}};
+  const need=h=>{if(y+h>H-60){d.addPage();y=56}};
   const font=(st,sz,c)=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...c)};
-  const h2=t=>{need(44);y+=8;font('bold',13,CH);d.text(t,X,y);d.setDrawColor(...GR);d.setLineWidth(2);d.line(X,y+6,X+48,y+6);y+=24};
-  const rows=R=>R.forEach(([a,b,bold])=>{need(19);font(bold?'bold':'normal',10,CH);d.text(String(a),X,y);d.text(String(b),W-X,y,{align:'right'});d.setDrawColor(227,230,222);d.setLineWidth(.5);d.line(X,y+6,W-X,y+6);y+=19});
-  const list=(A,num)=>A.forEach((t,i)=>{font('normal',10,CH);const L=d.splitTextToSize(t,CW-18);need(L.length*14+4);d.text(num?`${i+1}.`:'-',X+4,y);d.text(L,X+18,y);y+=L.length*14+4});
-  const boxes=B=>{const n=B.length,bw=(CW-(n-1)*8)/n;need(58);B.forEach(([v,l],i)=>{const x=X+i*(bw+8);d.setFillColor(242,245,236);d.rect(x,y,bw,50,'F');font('bold',15,CH);d.text(String(v),x+10,y+22);font('normal',8.5,GY);d.text(d.splitTextToSize(String(l),bw-16),x+10,y+36)});y+=62};
+  const h2=t=>{need(64);y+=10;font('bold',13,CH);d.text(latin(t),X,y);d.setDrawColor(...GR);d.setLineWidth(2);d.line(X,y+6,X+48,y+6);y+=24};
+  const rows=R=>R.forEach(([a,b,bold])=>{need(19);font(bold?'bold':'normal',10,CH);d.text(latin(a),X,y);d.text(latin(b),W-X,y,{align:'right'});d.setDrawColor(227,230,222);d.setLineWidth(.5);d.line(X,y+6,W-X,y+6);y+=19});
+  const list=(A,numd)=>A.forEach((t,i)=>{font('normal',10,CH);const L=d.splitTextToSize(latin(t),CW-18);need(L.length*14+4);d.text(numd?`${i+1}.`:'-',X+4,y);d.text(L,X+18,y);y+=L.length*14+4});
+  const boxes=B=>{const k=B.length,bw=(CW-(k-1)*8)/k;need(58);B.forEach(([v,l],i)=>{const x=X+i*(bw+8);d.setFillColor(242,245,236);d.rect(x,y,bw,50,'F');font('bold',15,CH);d.text(latin(v),x+10,y+22);font('normal',8.5,GY);d.text(d.splitTextToSize(latin(l),bw-16),x+10,y+36)});y+=62};
+  const blank=s=>{font('italic',9,GY);need(70);d.text(`Left blank. Fill it in at ${s.blank}, or write it in here.`,X,y);y+=22;d.setDrawColor(200,204,196);d.setLineWidth(.6);for(let i=0;i<3;i++){d.line(X,y,W-X,y);y+=22}};
   d.setFillColor(...CH);d.rect(0,0,W,96,'F');d.setFillColor(...GR);d.rect(0,96,W,5,'F');
-  font('bold',22,[255,255,255]);d.text('2027 Business Plan',X,46);font('normal',11,[207,203,204]);if(M.name)d.text(M.name,X,68);
+  font('bold',22,[255,255,255]);d.text('2027 Business Plan',X,46);font('normal',11,[207,203,204]);if(M.name)d.text(latin(M.name),X,68);
   font('bold',10,[255,255,255]);d.text('Chris Wilson, Mortgage Broker',W-X,32,{align:'right'});font('normal',9.5,[207,203,204]);d.text(['BRX Mortgage','(604) 841-9492','chris@chriswilsonmb.com'],W-X,47,{align:'right'});
   y=124;
-  const SL=(font('normal',11.5,CH),d.splitTextToSize(M.statement,CW-44)),bh=96+SL.length*15;
+  font('normal',11.5,CH);const SL=d.splitTextToSize(latin(M.statement),CW-44),bh=96+SL.length*15;
   d.setFillColor(...CH);d.rect(X,y,CW,bh,'F');d.setFillColor(...GR);d.rect(X,y,7,bh,'F');
   font('normal',9.5,[185,180,181]);d.text(`Your 2027 commitment, ${M.mode}`,X+24,y+24);
   font('bold',34,GR);d.text($$(M.r.net),X+24,y+62);
   font('normal',11.5,[255,255,255]);d.text(SL,X+24,y+86);
   y+=bh+16;
   boxes(M.figs.map(([l,v])=>[v,l]));
-  h2('Your activity targets');boxes(M.weekly);
-  h2('The year in numbers');rows(M.funnel);
-  h2('How the money works');rows(M.money);
-  if(M.mix.length){h2('Ends by property type');rows(M.mix.map(r=>[r[0],`${r[1]} ends, avg ${r[2]}, ${r[3]} per end`]))}
-  if(M.prios.length){h2('1-3-5');M.prios.forEach((q,i)=>{need(30);font('bold',10.5,CH);d.text(`${i+1}. ${q.t}${q.n?` (${q.n} ends)`:''}`,X,y);y+=16;list(q.s,true);y+=4})}
-  if(M.obst.length){h2('Obstacles');list(M.obst)}
-  if(M.team.length){h2('Team');list(M.team)}
-  if(M.acct.length){h2('Accountability');list(M.acct)}
-  if(M.commits.length){h2('Commitments');list(M.commits)}
+  M.sections.forEach(s=>{
+    if(s.t==='mix'&&!s.d.length)return;
+    h2(s.h);
+    if(isEmpty(s))return blank(s);
+    if(s.t==='text'){font('normal',10.5,CH);const L=d.splitTextToSize(latin(s.d),CW);need(L.length*15);d.text(L,X,y);y+=L.length*15+4}
+    else if(s.t==='boxes')boxes(s.d);
+    else if(s.t==='rows')rows(s.d);
+    else if(s.t==='mix')rows(s.d.map(r=>[r[0],`${r[1]} ends, avg ${r[2]}, ${r[3]} per end`]));
+    else if(s.t==='prios')s.d.forEach((q,i)=>{need(34);font('bold',10.5,CH);d.text(latin(`${i+1}. ${q.t}${q.n?` (${q.n} ends)`:''}`),X,y);y+=16;list(q.s,true);y+=6});
+    else list(s.d);
+  });
   const pages=d.getNumberOfPages();
   for(let i=1;i<=pages;i++){d.setPage(i);font('normal',8,GY);d.text(['Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. (604) 841-9492, chris@chriswilsonmb.com','Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.'],X,H-32);d.text(`${i} / ${pages}`,W-X,H-26,{align:'right'})}
   return d;
