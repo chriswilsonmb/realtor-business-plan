@@ -25,6 +25,7 @@ header{background:var(--char);color:#fff;padding:24px max(4vw,16px) 26px;border-
 header .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
 header p{color:#cfcbcc;margin:10px 0 0;font-size:16px}
 .card{font-size:15px;color:#cfcbcc;line-height:1.5}
+.card .by{display:block;font-size:13px;color:#97CA3D;font-weight:600}
 .card strong{color:#fff;display:block;font-size:17px;font-family:"Inter Tight",sans-serif}
 .card a{color:#fff;text-decoration:none;border-bottom:1px solid var(--g)}
 .card .book{display:inline-block;margin-top:8px;background:var(--g);color:var(--char);font-weight:600;padding:8px 14px;border-radius:4px;border:0}
@@ -71,7 +72,11 @@ td .note{margin-top:2px;font-size:13px}
 .clear button.yes{color:#c0392b}
 .paper{background:#fff;color:#242021;border:1px solid #d6dbcf;box-shadow:0 10px 30px rgba(0,0,0,.12);margin-top:16px;color-scheme:light}
 .paper .ph{background:#242021;color:#fff;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-bottom:5px solid #97CA3D}
-.paper .ph b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px}
+.paper .ph b{display:block;font-family:"Inter Tight",sans-serif;font-size:30px;line-height:1.1}
+.paper .ph .for{display:block;color:#97CA3D;font-size:13px;font-weight:600}
+.paper .credit{margin:18px 26px 0;padding:14px 16px;background:#f2f5ec;border-left:5px solid #97CA3D;font-size:13px;color:#5f5b5c;line-height:1.5}
+.paper .credit span{display:block;font-size:12px}
+.paper .credit strong{display:block;color:#242021;font-size:14px}
 .paper .ph span{color:#cfcbcc}
 .paper .pc{font-size:13px;color:#cfcbcc;text-align:right;line-height:1.5}
 .paper .pc strong{color:#fff}
@@ -164,7 +169,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <header><div class="wrap">
   <div><h1>Your 2027 business plan</h1>
   <p>Start from the take-home you want. Work back to the conversations you need this week.</p></div>
-  <div class="card"><strong>Chris Wilson, Mortgage Broker</strong>BRX Mortgage, West Vancouver<br>
+  <div class="card"><span class="by">A free tool from</span><strong>Chris Wilson, Mortgage Broker</strong>BRX Mortgage, West Vancouver<br>
   <a href="tel:+16048419492">(604) 841-9492</a> &nbsp;|&nbsp; <a href="mailto:chris@chriswilsonmb.com">chris@chriswilsonmb.com</a><br>
   <a class="book" href="https://calendar.google.com/appointments/schedules/AcZssZ3lfgzpnee2rGL7ZxvxD3x4F7IZJ_cUg716dBGpFno2krbGzzPNI8hzbkLiT3TDxPBWlDrqgh7u">Book a call with Chris</a></div>
 </div></header>
@@ -180,7 +185,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <h2>What 2026 actually looked like</h2>
   <p>Use your real numbers, not the ones you wish you had. Every target later in the plan is built on these.</p>
   <div class="grid">
-    <div><label for="name">Your name</label><input type="text" id="name"></div>
+    <div><label for="name">Your name</label><input type="text" id="name" autocomplete="name"><div class="note">It goes on the front of your plan.</div></div>
+    <div><label for="brokerage">Your brokerage</label><input type="text" id="brokerage" autocomplete="organization"></div>
+  </div>
+  <div class="grid">
     <div><label for="ly_listings">Listing ends closed</label><input type="number" id="ly_listings" min="0"></div>
     <div><label for="ly_buyers">Buyer ends closed</label><input type="number" id="ly_buyers" min="0"><div class="note">Count a double-ended deal as two ends.</div></div>
     <div><label for="ly_volume">Total sales volume ($)</label><input type="number" id="ly_volume" min="0" step="1000"></div>
@@ -338,14 +346,14 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='realtor-plan-2027-v3';
+const KEY='realtor-plan-2027-v4';
 const TYPES=[['det','Detached',1767800,29],['twn','Townhouse',986000,21],['apt','Apartment or condo',663600,50],['oth','Other: land, presale, recreational',0,0]];
 const MIX=[['mx_sphere','Sphere of influence'],['mx_past','Past clients and referrals'],['mx_open','Open houses'],['mx_online','Online and portal leads'],['mx_farm','Farming and prospecting'],['mx_social','Own marketing and social']];
 const BUCKETS=[['lic','Licensing and compliance',['Licence and BCFSA fees','Board and association dues','Errors and omissions insurance']],['mkt','Marketing',['Advertising and online','Print, signs and mailers','Website and social']],['car','Vehicle and travel',['Car payment or lease','Fuel, insurance and parking']],['tech','Tech and office',['Phone and data','CRM and software','Office and supplies']],['team','Team',['Assistant or transaction coordinator']],['care','Client care',['Closing gifts','Client events']],['edu','Professional development',['Courses and coaching','Conferences']],['per','Listing costs, per listing',['Photos and video','Staging','Signage and other']]];
 const COMMIT=['Review my pipeline every Monday morning','Call five past clients every week','Offer every past client an annual home value review','Send a monthly market update to my whole database','Check in with each referral partner once a quarter','Have every buyer\'s financing reviewed by a mortgage professional before we write an offer','Hold an open house at least twice a month'];
 const LISTS={obst:[['a','Obstacle','text'],['b','Who or what removes it','text']],team:[['a','Name','text'],['b','Role','text'],['c','The one number they own','text']],acct:[['a','Name','text'],['b','Email','email'],['c','How often you meet','text']],own:[['a','Commitment','text']]};
 const AUTO=['lmix','c_appt','c_sold','c_buy','c_fell','c_src',...TYPES.flatMap(([k])=>['m_'+k,'p_'+k,'k_'+k])];
-const SAMPLE={name:'',ly_listings:8,ly_buyers:10,ly_volume:18400000,ly_gci:249000,ly_det:4,ly_twn:5,ly_apt:9,ly_oth:0,ly_appts:16,ly_taken:10,ly_consults:20,ly_db:350,ly_sources:6,ly_fell:1,mx_sphere:30,mx_past:30,mx_open:10,mx_online:15,mx_farm:5,mx_social:10,r1:3.22,r2:1.15,split:20,cap:25000,desk:0,txfee:250,rf_share:10,rf_rate:25,goal:180000,pending:2,tax:30,weeks:48,c_conv:10,touch:12,lag:12,why:'To take two full weeks off with my family and stop worrying about the slow months',checkin:'Friday, 8:00 am',reviews:'March, June, September, December'};
+const SAMPLE={name:'Jordan Lee',brokerage:'Sample Realty Ltd.',ly_listings:8,ly_buyers:10,ly_volume:18400000,ly_gci:249000,ly_det:4,ly_twn:5,ly_apt:9,ly_oth:0,ly_appts:16,ly_taken:10,ly_consults:20,ly_db:350,ly_sources:6,ly_fell:1,mx_sphere:30,mx_past:30,mx_open:10,mx_online:15,mx_farm:5,mx_social:10,r1:3.22,r2:1.15,split:20,cap:25000,desk:0,txfee:250,rf_share:10,rf_rate:25,goal:180000,pending:2,tax:30,weeks:48,c_conv:10,touch:12,lag:12,why:'To take two full weeks off with my family and stop worrying about the slow months',checkin:'Friday, 8:00 am',reviews:'March, June, September, December'};
 const SAMPLECOST={lic:[1500,1500,500],mkt:[6000,3000,3000],car:[6000,3000],tech:[1200,1200,600],team:[6000],care:[2000,1000],edu:[1500,1000],per:[800,500,200]};
 const BLANK={weeks:48,c_conv:10,touch:12,lag:12};
 const blankList=k=>[Object.fromEntries(LISTS[k].map(([f])=>[f,'']))];
@@ -575,7 +583,8 @@ function heroHTML(M){
 const ul=(a,tag='ul')=>`<${tag}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`;
 const isEmpty=s=>(s.t==='text'&&!s.d)||(Array.isArray(s.d)&&!s.d.length);
 function paperHTML(M){
-  const head=`<div class="ph"><div><b>2027 Business Plan</b><span>${esc(M.name||'Your name goes here')}</span></div><div class="pc"><strong>Chris Wilson, Mortgage Broker</strong><br>BRX Mortgage<br>(604) 841-9492<br>chris@chriswilsonmb.com</div></div>`;
+  const brk=(S.v.brokerage||'').trim();
+  const head=`<div class="ph"><div><span class="for">2027 business plan for</span><b>${esc(M.name||'Your name')}</b><span>${esc(brk||(M.name?'':'Add your name and brokerage in step 1'))}</span></div></div>`;
   if(!M.r)return `<div class="paper">${head}<div class="pb"><p style="margin:20px 0">Add your numbers in steps 1 to 3 and your plan appears here.</p></div></div>`;
   const tbl=R=>`<div class="scroll"><table><tbody>${R.map(([a,b,bold])=>`<tr${bold?' class="b"':''}><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
   let h=`<div class="hero">${heroHTML(M)}</div>`;
@@ -590,7 +599,7 @@ function paperHTML(M){
     else if(s.t==='prios')h+=s.d.map((q,i)=>`<div class="pr">${i+1}. ${esc(q.t)}${q.n?` (${esc(q.n)} ends)`:''}</div>${q.s.length?ul(q.s,'ol'):''}`).join('');
     else h+=ul(s.d);
   });
-  return `<div class="paper">${head}<div class="pb">${h}</div><div class="pf">Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.</div></div>`;
+  return `<div class="paper">${head}<div class="pb">${h}</div><div class="credit"><span>Planning tool provided by</span><strong>Chris Wilson, Mortgage Broker, BRX Mortgage</strong>Want a second pair of eyes on your numbers, or your buyers' financing? (604) 841-9492, chris@chriswilsonmb.com</div><div class="pf">This plan belongs to ${esc(M.name||'the realtor named above')}. Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.</div></div>`;
 }
 const latin=t=>String(t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/×/g,'x').replace(/[^\x00-\xFF]/g,'');
 function buildPdf(M){
@@ -605,8 +614,10 @@ function buildPdf(M){
   const boxes=B=>{const k=B.length,bw=(CW-(k-1)*8)/k;need(58);B.forEach(([v,l],i)=>{const x=X+i*(bw+8);d.setFillColor(242,245,236);d.rect(x,y,bw,50,'F');font('bold',15,CH);d.text(latin(v),x+10,y+22);font('normal',8.5,GY);d.text(d.splitTextToSize(latin(l),bw-16),x+10,y+36)});y+=62};
   const blank=s=>{font('italic',9,GY);need(70);d.text(`Left blank. Fill it in at ${s.blank}, or write it in here.`,X,y);y+=22;d.setDrawColor(200,204,196);d.setLineWidth(.6);for(let i=0;i<3;i++){d.line(X,y,W-X,y);y+=22}};
   d.setFillColor(...CH);d.rect(0,0,W,96,'F');d.setFillColor(...GR);d.rect(0,96,W,5,'F');
-  font('bold',22,[255,255,255]);d.text('2027 Business Plan',X,46);font('normal',11,[207,203,204]);if(M.name)d.text(latin(M.name),X,68);
-  font('bold',10,[255,255,255]);d.text('Chris Wilson, Mortgage Broker',W-X,32,{align:'right'});font('normal',9.5,[207,203,204]);d.text(['BRX Mortgage','(604) 841-9492','chris@chriswilsonmb.com'],W-X,47,{align:'right'});
+  const brk=latin((S.v.brokerage||'').trim()),who=latin(M.name||'');
+  font('bold',10,GR);d.text('2027 BUSINESS PLAN FOR',X,32);
+  font('bold',24,[255,255,255]);if(who)d.text(who,X,60);else{d.setDrawColor(150,146,147);d.setLineWidth(.8);d.line(X,62,X+260,62)}
+  font('normal',11,[207,203,204]);if(brk)d.text(brk,X,80);
   y=124;
   font('normal',11.5,CH);const SL=d.splitTextToSize(latin(M.statement),CW-44),bh=96+SL.length*15;
   d.setFillColor(...CH);d.rect(X,y,CW,bh,'F');d.setFillColor(...GR);d.rect(X,y,7,bh,'F');
@@ -626,8 +637,11 @@ function buildPdf(M){
     else if(s.t==='prios')s.d.forEach((q,i)=>{need(34);font('bold',10.5,CH);d.text(latin(`${i+1}. ${q.t}${q.n?` (${q.n} ends)`:''}`),X,y);y+=16;list(q.s,true);y+=6});
     else list(s.d);
   });
+  need(84);y+=14;d.setFillColor(242,245,236);d.rect(X,y,CW,64,'F');d.setFillColor(...GR);d.rect(X,y,5,64,'F');
+  font('normal',8.5,GY);d.text('Planning tool provided by',X+18,y+18);font('bold',11,CH);d.text('Chris Wilson, Mortgage Broker, BRX Mortgage',X+18,y+33);
+  font('normal',9,GY);d.text("Want a second pair of eyes on your numbers, or your buyers' financing? (604) 841-9492, chris@chriswilsonmb.com",X+18,y+49);y+=72;
   const pages=d.getNumberOfPages();
-  for(let i=1;i<=pages;i++){d.setPage(i);font('normal',8,GY);d.text(['Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. (604) 841-9492, chris@chriswilsonmb.com','Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.'],X,H-32);d.text(`${i} / ${pages}`,W-X,H-26,{align:'right'})}
+  for(let i=1;i<=pages;i++){d.setPage(i);font('normal',8,GY);d.text([`2027 business plan for ${who||'the realtor named on page 1'}${brk?', '+brk:''}.`,'Tool provided by Chris Wilson, Mortgage Broker, BRX Mortgage. A planning aid, not financial or tax advice.'],X,H-32);d.text(`${i} / ${pages}`,W-X,H-26,{align:'right'})}
   return d;
 }
 let DL=null;
