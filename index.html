@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtor business plan 2027</title>
+<meta name="claude:search" content="A seven-step business planning tool for Greater Vancouver realtors. Enter last year's ends, volume, GCI and property-type mix, your brokerage split and grouped business costs, and a take-home goal, and it works back to ends, listing appointments, buyer consultations and conversations needed each week. Charcoal and green wizard layout with a live summary panel, a bar showing where commission goes, and a final page that previews and downloads the plan as a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1ea,#141213);--panel:light-dark(#ffffff,#211e1f);--ink:light-dark(#242021,#f1f0ee);--soft:light-dark(#5f5b5c,#b0abac);
+--line:light-dark(#d6dbcf,#3a3637);--g:#97CA3D;--gd:light-dark(#4f7a12,#b5dc6e);--gsoft:light-dark(#eef6e0,#25301a);--field:light-dark(#f7f8f5,#181617);--char:#242021}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+header{background:var(--char);color:#fff;padding:24px max(4vw,16px) 26px;border-bottom:6px solid var(--g)}
+header .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header p{color:#cfcbcc;margin:10px 0 0;font-size:16px}
+.card{font-size:15px;color:#cfcbcc;line-height:1.5}
+.card strong{color:#fff;display:block;font-size:17px;font-family:"Inter Tight",sans-serif}
+.card a{color:#fff;text-decoration:none;border-bottom:1px solid var(--g)}
+.card .book{display:inline-block;margin-top:8px;background:var(--g);color:var(--char);font-weight:600;padding:8px 14px;border-radius:4px;border:0}
+nav.steps{background:var(--panel);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+nav.steps .wrap{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+nav.steps button{flex:none;border:0;background:none;color:var(--soft);font:500 15px Inter,sans-serif;padding:14px 12px;min-height:48px;border-bottom:4px solid transparent;cursor:pointer}
+nav.steps button[aria-current=step]{color:var(--ink);border-bottom-color:var(--g)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+section.step{background:var(--panel);padding:clamp(20px,3vw,36px);display:none}
+section.step.on{display:block}
+.kicker{color:var(--gd);font-size:14px;font-weight:600;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 18px;margin:14px 0}
+label,.lab2{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.chip{font-size:13px;font-weight:600;color:var(--gd);margin-left:6px;cursor:pointer;background:none;border:0;padding:0;text-decoration:underline}
+input[type=text],input[type=number],input[type=email],textarea,select{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+input.auto{background:var(--gsoft);border-color:light-dark(#c9dfa4,#3d5224)}
+.grid>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+.grid>div>label,.grid>div>.lab2{align-self:end}
+.grid>div>.note{margin-top:0}
+.seg button{white-space:nowrap}
+.hero{background:var(--char);color:#fff;padding:clamp(20px,3vw,32px);margin:20px 0;border-left:8px solid var(--g)}
+.hero .k{font-size:14px;color:#b9b4b5;font-weight:500}
+.hero .num{font-family:"Inter Tight",sans-serif;font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1;color:var(--g);margin:4px 0 14px}
+.hero p{font-size:clamp(18px,1.8vw,21px);line-height:1.45;color:#fff;max-width:none;margin:0 0 18px}
+.hero p strong{color:var(--g)}
+.hero .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:1px;background:#3d3839;border:1px solid #3d3839}
+.hero .figs div{background:#2b2627;padding:12px 14px}
+.hero .figs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px;line-height:1.15}
+.hero .figs span{font-size:13px;color:#b9b4b5}
+.callout{border-left-width:8px;padding:16px 20px}
+.callout h4{font-family:"Inter Tight",sans-serif;font-size:19px;margin:0 0 6px;line-height:1.2}
+.callout strong{font-weight:700}
+.how{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.how li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.how b{color:var(--ink);font-weight:600}
+td .note{margin-top:2px;font-size:13px}
+.dl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--char);color:#fff;padding:20px;margin:18px 0 0;border-left:8px solid var(--g)}
+.dl p{margin:0;color:#cfcbcc;flex:1 1 240px;font-size:15px}
+.clear{margin-top:22px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.clear button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.clear button.yes{color:#c0392b}
+.paper{background:#fff;color:#242021;border:1px solid #d6dbcf;box-shadow:0 10px 30px rgba(0,0,0,.12);margin-top:16px;color-scheme:light}
+.paper .ph{background:#242021;color:#fff;padding:22px 26px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-bottom:5px solid #97CA3D}
+.paper .ph b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px}
+.paper .ph span{color:#cfcbcc}
+.paper .pc{font-size:13px;color:#cfcbcc;text-align:right;line-height:1.5}
+.paper .pc strong{color:#fff}
+.paper .pb{padding:4px 26px 10px}
+.paper h4{font-family:"Inter Tight",sans-serif;font-size:17px;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid #97CA3D;display:inline-block}
+.paper td,.paper th{border-color:#e3e6de;color:#242021;font-size:15px;padding:7px 4px}
+.paper th{color:#5f5b5c}
+.paper tr.b td{font-weight:700}
+.paper .pfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.paper .pfigs div{background:#f2f5ec;padding:12px 14px}
+.paper .pfigs b{display:block;font-family:"Inter Tight",sans-serif;font-size:24px}
+.paper .pfigs span{font-size:13px;color:#5f5b5c}
+.paper ul,.paper ol{margin:4px 0;padding-left:22px}
+.paper li{margin:3px 0}
+.paper .pr{font-weight:600;margin-top:10px}
+.paper .pf{border-top:1px solid #e3e6de;padding:14px 26px;font-size:12px;color:#5f5b5c}
+.paper .hero{margin:20px 0 6px}
+.out{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:4px;min-height:44px;font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:4px}
+.callout{border-left:5px solid var(--g);background:var(--gsoft);padding:12px 16px;margin:16px 0;font-size:15px}
+.callout p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.go{background:var(--g);border-color:var(--g);color:var(--char)}
+button.x{background:none;border:0;color:var(--soft);font:600 14px Inter,sans-serif;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline}
+button.add{background:none;border:1px dashed var(--line);color:var(--ink);font:600 14px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:4px;cursor:pointer;margin-top:6px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin-top:4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.pager span{color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+td:first-child,th:first-child{text-align:left}
+th{font-size:14px;color:var(--soft);font-weight:500}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+table.types td input{margin:0;min-width:96px}
+.bucket{border:1px solid var(--line);margin:10px 0}
+.bucket summary{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;font-weight:600;min-height:44px;align-items:center}
+.bucket summary span{font-variant-numeric:tabular-nums}
+.bucket .in{padding:0 14px 14px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:8px;align-items:center;margin-top:8px}
+.line input{margin:0}
+.line .lbl{font-size:15px}
+.rep{border:1px solid var(--line);padding:14px;margin:10px 0}
+.rep .head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end}
+.prio .head{grid-template-columns:minmax(0,1fr) 110px auto}
+@media(max-width:520px){.prio .head{grid-template-columns:minmax(0,1fr) 90px}.prio .head .x{grid-column:1/-1;justify-self:start}.line{grid-template-columns:minmax(0,1fr) 110px}.line .x{grid-column:1/-1;justify-self:start;min-height:32px}}
+.rep ol{margin:10px 0 0;padding-left:22px}
+.rep li{margin:6px 0}
+.rep li input{margin-top:0}
+.goalstrip{background:var(--char);color:#fff;padding:14px 18px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;border-left:6px solid var(--g)}
+.goalstrip b{font-family:"Inter Tight",sans-serif;font-size:26px}
+.goalstrip span{color:#cfcbcc;font-size:15px}
+.checks label{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:16px;padding:8px 0;cursor:pointer}
+.checks input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--g)}
+aside{position:sticky;top:12px;background:var(--char);color:#fff;padding:22px;border-top:6px solid var(--g)}
+@media(max-width:900px){aside{position:static}}
+aside .lab{font-size:14px;color:#b9b4b5}
+aside .goal{font-family:"Inter Tight",sans-serif;font-size:clamp(36px,4vw,48px);font-weight:700;line-height:1}
+aside .status{display:inline-block;font-size:13px;font-weight:600;background:var(--g);color:var(--char);padding:3px 8px;border-radius:3px;margin-bottom:10px}
+aside dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:16px 0 0;border-top:1px solid #3d3839}
+aside dt,aside dd{margin:0;padding:8px 0;border-bottom:1px solid #3d3839;font-size:15px}
+aside dt{color:#cfcbcc}
+aside dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.split{display:flex;height:34px;margin:14px 0 6px;background:#3d3839}
+.split div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#cfcbcc}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.wk div{background:#2f2a2b;padding:10px}
+.wk b{display:block;font-family:"Inter Tight",sans-serif;font-size:28px;line-height:1.1;color:var(--g)}
+.wk span{font-size:13px;color:#b9b4b5}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--soft)}
+footer p{max-width:none}
+dialog{border:0;padding:24px;max-width:420px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--char);color:#fff;padding:10px 16px;font-size:15px;display:none;z-index:9;border-left:4px solid var(--g)}
+.sample{font-size:14px;background:var(--gsoft);padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sample button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--gd);cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline}
+@media print{nav.steps,.pager,aside .wk,.noprint{display:none}section.step{display:block!important}main{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Your 2027 business plan</h1>
+  <p>Start from the take-home you want. Work back to the conversations you need this week.</p></div>
+  <div class="card"><strong>Chris Wilson, Mortgage Broker</strong>BRX Mortgage, West Vancouver<br>
+  <a href="tel:+16048419492">(604) 841-9492</a> &nbsp;|&nbsp; <a href="mailto:chris@chriswilsonmb.com">chris@chriswilsonmb.com</a><br>
+  <a class="book" href="https://calendar.google.com/appointments/schedules/AcZssZ3lfgzpnee2rGL7ZxvxD3x4F7IZJ_cUg716dBGpFno2krbGzzPNI8hzbkLiT3TDxPBWlDrqgh7u">Book a call with Chris</a></div>
+</div></header>
+
+<nav class="steps" aria-label="Plan steps"><div class="wrap" id="tabs"></div></nav>
+
+<main>
+<div>
+<div class="sample noprint" id="sampleBar">Sample numbers are loaded so you can see how it works. They are invented, not market figures.<button type="button" id="blank">Clear them and start blank</button></div>
+
+<section class="step" data-title="Last year">
+  <div class="kicker">Step 1</div>
+  <h2>What 2026 actually looked like</h2>
+  <p>Use your real numbers, not the ones you wish you had. Every target later in the plan is built on these.</p>
+  <div class="grid">
+    <div><label for="name">Your name</label><input type="text" id="name"></div>
+    <div><label for="ly_listings">Listing ends closed</label><input type="number" id="ly_listings" min="0"></div>
+    <div><label for="ly_buyers">Buyer ends closed</label><input type="number" id="ly_buyers" min="0"><div class="note">Count a double-ended deal as two ends.</div></div>
+    <div><label for="ly_volume">Total sales volume ($)</label><input type="number" id="ly_volume" min="0" step="1000"></div>
+    <div><label for="ly_gci">Gross commission income, GCI ($)</label><input type="number" id="ly_gci" min="0" step="100"></div>
+    <div><label>Average sale price</label><div class="out" id="o_lyprice">Add ends and volume</div></div>
+    <div><label>Average GCI per end</label><div class="out" id="o_lycps">Add ends and GCI</div></div>
+  </div>
+  <h3>Ends by property type</h3>
+  <div class="grid" id="lyTypes"></div>
+  <div class="note" id="lyTypeNote"></div>
+  <h3>Your funnel last year</h3>
+  <div class="grid">
+    <div><label for="ly_appts">Listing appointments held</label><input type="number" id="ly_appts" min="0"></div>
+    <div><label for="ly_taken">Listings taken</label><input type="number" id="ly_taken" min="0"></div>
+    <div><label for="ly_consults">Buyer consultations held</label><input type="number" id="ly_consults" min="0"></div>
+    <div><label for="ly_db">People in your database</label><input type="number" id="ly_db" min="0"></div>
+    <div><label for="ly_sources">Active referral sources</label><input type="number" id="ly_sources" min="0"><div class="note">People who sent you at least one deal last year.</div></div>
+    <div><label for="ly_fell">Deals that collapsed before completion</label><input type="number" id="ly_fell" min="0"><div class="note">Subject removal, financing or anything else.</div></div>
+  </div>
+  <h3>Where your 2026 deals came from (%)</h3>
+  <div class="grid" id="mixGrid"></div>
+  <div class="note" id="mixNote"></div>
+  <div class="pager"><span></span><button class="btn" data-go="1">Next: your money</button></div>
+</section>
+
+<section class="step" data-title="Your money">
+  <div class="kicker">Step 2</div>
+  <h2>What an end is worth to you</h2>
+  <p>Commission in BC is negotiated, not set. Enter your own rates, then check the commission per end for each property type. Green-tinted boxes are worked out for you. Type over any of them.</p>
+  <div class="grid">
+    <div><label for="r1">Your rate on the first $100,000 (%)</label><input type="number" id="r1" min="0" step="0.01"></div>
+    <div><label for="r2">Your rate on the balance (%)</label><input type="number" id="r2" min="0" step="0.01"></div>
+    <div><label for="lmix">Share of 2027 ends that are listings (%) <button type="button" class="chip" data-reset="lmix" hidden>reset to auto</button></label><input type="number" id="lmix" min="0" max="100"></div>
+  </div>
+  <div class="scroll"><table class="types" aria-label="Commission by property type"><thead><tr><th>Property type</th><th>Share of 2027 ends (%)</th><th>Average price ($)</th><th>Commission per end ($)</th></tr></thead><tbody id="typeT"></tbody></table></div>
+  <div class="note">Starting prices are Metro Vancouver benchmark prices, and the starting mix (until you enter last year's ends by type) is the split of November sales, both from the <a href="https://members.gvrealtors.ca/news/GVR-Stats-Package-November-2026.pdf">GVR Residential Market Report, November 2026</a>, released 2 December 2026. Replace them with your own.</div>
+  <h3>Your brokerage</h3>
+  <div class="grid">
+    <div><label for="split">Split paid to brokerage (%)</label><input type="number" id="split" min="0" max="100" step="0.5"></div>
+    <div><label for="cap">Annual cap on that split ($)</label><input type="number" id="cap" min="0" step="500"><div class="note">Leave at 0 if there is no cap.</div></div>
+    <div><label for="desk">Monthly desk or admin fee ($)</label><input type="number" id="desk" min="0" step="25"></div>
+    <div><label for="txfee">Fee per transaction ($)</label><input type="number" id="txfee" min="0" step="25"></div>
+    <div><label for="rf_share">Ends that owe a referral fee (%)</label><input type="number" id="rf_share" min="0" max="100"></div>
+    <div><label for="rf_rate">Referral fee you pay (% of commission)</label><input type="number" id="rf_rate" min="0" max="100"></div>
+  </div>
+  <h3>Your business costs, by bucket</h3>
+  <p class="note">Annual amounts, before GST. Open a bucket to add your own lines. Listing costs are per listing, so they grow with your plan.</p>
+  <div id="buckets"></div>
+  <div class="pager"><button class="btn ghost" data-go="0">Back</button><button class="btn" data-go="2">Next: the one number</button></div>
+</section>
+
+<section class="step" data-title="The one number">
+  <div class="kicker">Step 3</div>
+  <h2>The one number: what you take home</h2>
+  <p>Most plans start with a GCI or volume target. Start with the income you want before tax, and let the plan tell you what it takes to earn it.</p>
+  <div class="grid">
+    <div><label for="goal">2027 take-home goal, before tax ($)</label><input type="number" id="goal" min="0" step="1000"></div>
+    <div><label for="pending">Ends already firm and closing in 2027</label><input type="number" id="pending" min="0"></div>
+    <div><label for="tax">Set aside for income tax and CPP (%)</label><input type="number" id="tax" min="0" max="60"><div class="note">Ask your accountant for your number.</div></div>
+  </div>
+  <div class="row"><span class="lab2">Plan on</span><div class="seg" role="group" aria-label="Committed or stretch goal"><button type="button" id="m_c" aria-pressed="true">Committed</button><button type="button" id="m_s" aria-pressed="false">Stretch, 1.5 times</button></div></div>
+  <div class="callout" id="goalWarn" hidden><p></p></div>
+  <div class="hero" id="hero"></div>
+  <h3>Why this number</h3>
+  <textarea id="why" aria-label="Why this number matters to you" placeholder="What changes in your life if you hit it?"></textarea>
+  <h3>How the numbers stack up</h3>
+  <div class="scroll"><table aria-label="What the goal requires"><tbody id="goalTable"></tbody></table></div>
+  <div class="pager"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="3">Next: 1-3-5</button></div>
+</section>
+
+<section class="step" data-title="1-3-5">
+  <div class="kicker">Step 4</div>
+  <div class="goalstrip" id="strip"></div>
+  <h2>One goal, three priorities, five actions each</h2>
+  <p>Split your ends across three priorities. Under each, list up to five things you will actually do, in order.</p>
+  <div id="prios"></div>
+  <div class="row"><button type="button" class="add" id="addPrio">Add a priority</button><span class="note" id="prioSum"></span></div>
+  <div class="pager"><button class="btn ghost" data-go="2">Back</button><button class="btn" data-go="4">Next: the weekly maths</button></div>
+</section>
+
+<section class="step" data-title="Weekly maths">
+  <div class="kicker">Step 5</div>
+  <h2>The weekly maths</h2>
+  <p>Conversion rates come from step 1 where you entered them. Change any of them if 2027 will be different. The targets cover new ends only, after the firm deals you already have.</p>
+  <div class="grid">
+    <div><label for="weeks">Working weeks in 2027</label><input type="number" id="weeks" min="1" max="52"></div>
+    <div><label for="c_appt">Listing appointments that become listings (%) <button type="button" class="chip" data-reset="c_appt" hidden>reset to auto</button></label><input type="number" id="c_appt" min="1" max="100"></div>
+    <div><label for="c_sold">Listings taken that sell (%) <button type="button" class="chip" data-reset="c_sold" hidden>reset to auto</button></label><input type="number" id="c_sold" min="1" max="100"></div>
+    <div><label for="c_buy">Buyer consultations that close (%) <button type="button" class="chip" data-reset="c_buy" hidden>reset to auto</button></label><input type="number" id="c_buy" min="1" max="100"></div>
+    <div><label for="c_fell">Accepted deals that collapse (%) <button type="button" class="chip" data-reset="c_fell" hidden>reset to auto</button></label><input type="number" id="c_fell" min="0" max="90"></div>
+    <div><label for="c_conv">Conversations per appointment booked</label><input type="number" id="c_conv" min="1" step="0.5"></div>
+    <div><label for="touch">Touches per database contact per year</label><input type="number" id="touch" min="0"></div>
+    <div><label for="c_src">Ends per referral source per year <button type="button" class="chip" data-reset="c_src" hidden>reset to auto</button></label><input type="number" id="c_src" min="0.1" step="0.1"></div>
+    <div><label for="lag">Weeks from first conversation to completion</label><input type="number" id="lag" min="0"></div>
+  </div>
+  <h3>The goal, broken down</h3>
+  <div class="scroll"><table aria-label="Goal breakdown"><thead><tr><th></th><th>Year</th><th>Quarter</th><th>Month</th><th>Week</th></tr></thead><tbody id="brk"></tbody></table></div>
+  <div class="lab2" style="margin-top:14px">How each line is worked out</div><ul class="how" id="how"></ul>
+  <div class="callout" id="lagNote" hidden></div>
+  <h3>Referral sources and database</h3>
+  <div class="scroll"><table aria-label="Referral and database targets"><tbody id="refT"></tbody></table></div>
+  <div class="callout"><h4>The market is slower than normal</h4><p>Metro Vancouver had <strong>1,741 sales</strong> in November 2026, <strong>23.4% below</strong> the ten-year November average, with active listings <strong>25.4% above</strong> average (<a href="https://members.gvrealtors.ca/news/GVR-Stats-Package-November-2026.pdf">GVR, 2 December 2026</a>). Check that last year&#39;s conversion rates still hold before you build a year on them.</p></div>
+  <div class="pager"><button class="btn ghost" data-go="3">Back</button><button class="btn" data-go="5">Next: support</button></div>
+</section>
+
+<section class="step" data-title="Support">
+  <div class="kicker">Step 6</div>
+  <h2>Obstacles, team and accountability</h2>
+  <h3>Obstacles</h3>
+  <div id="l_obst"></div><button type="button" class="add" data-addl="obst">Add an obstacle</button>
+  <h3>Your team, and the one number each person owns</h3>
+  <div id="l_team"></div><button type="button" class="add" data-addl="team">Add a team member</button>
+  <h3>Accountability</h3>
+  <div id="l_acct"></div><button type="button" class="add" data-addl="acct">Add an accountability partner</button>
+  <div class="grid">
+    <div><label for="checkin">Weekly check-in, day and time</label><input type="text" id="checkin" placeholder="Friday, 8:00 am"></div>
+    <div><label for="reviews">Quarterly review months</label><input type="text" id="reviews" placeholder="March, June, September, December"></div>
+  </div>
+  <h3>Commitments</h3>
+  <div class="checks" id="checks"></div>
+  <div id="l_own"></div><button type="button" class="add" data-addl="own">Add a commitment of your own</button>
+  <div class="pager"><button class="btn ghost" data-go="4">Back</button><button class="btn" data-go="6">Next: your plan</button></div>
+</section>
+
+<section class="step" data-title="Your plan">
+  <div class="kicker">Step 7</div>
+  <h2>Your plan, ready to keep</h2>
+  <p>This is exactly what your PDF will contain. Anything you left blank is left out. Go back to any step to change it.</p>
+  <div class="dl noprint"><p>Download it, print it, and put it somewhere you will see it every Monday.</p><button type="button" class="btn go" id="download">Download my plan (PDF)</button></div>
+  <div class="note" id="dlNote"></div>
+  <div id="preview"></div>
+  <div class="clear noprint" id="clearRow"><span>Your answers are saved in this browser only.</span><button type="button" id="clearAsk">Clear my answers</button></div>
+  <div class="pager"><button class="btn ghost" data-go="5">Back</button><span>Step 7 of 7</span></div>
+</section>
+</div>
+
+<aside aria-label="Your plan so far">
+  <span class="status" id="a_status">Committed</span>
+  <div class="lab">Take-home goal, before tax</div>
+  <div class="goal" id="a_goal">$0</div>
+  <div class="split" id="a_bar" aria-hidden="true"></div>
+  <div class="legend" id="a_leg"></div>
+  <dl id="a_dl"></dl>
+  <div class="wk" id="a_wk"></div>
+</aside>
+</main>
+
+<footer>
+<div class="callout noprint" style="margin-top:0"><p><strong>Want a second pair of eyes on your numbers?</strong> I'm happy to walk through your plan with you, or talk about how your buyers' financing fits into it. <a href="https://calendar.google.com/appointments/schedules/AcZssZ3lfgzpnee2rGL7ZxvxD3x4F7IZJ_cUg716dBGpFno2krbGzzPNI8hzbkLiT3TDxPBWlDrqgh7u">Book a call with Chris</a>, call (604) 841-9492 or email chris@chriswilsonmb.com.</p></div>
+<p>Built by Chris Wilson, Mortgage Broker, BRX Mortgage. Market figures are from Greater Vancouver Realtors and are dated where they appear. Everything else is your own input. This is a planning aid, not financial or tax advice.</p></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='realtor-plan-2027-v2';
+const TYPES=[['det','Detached',1767800,29],['twn','Townhouse',986000,21],['apt','Apartment or condo',663600,50],['oth','Other: land, presale, recreational',0,0]];
+const MIX=[['mx_sphere','Sphere of influence'],['mx_past','Past clients and referrals'],['mx_open','Open houses'],['mx_online','Online and portal leads'],['mx_farm','Farming and prospecting'],['mx_social','Own marketing and social']];
+const BUCKETS=[['lic','Licensing and compliance',['Licence and BCFSA fees','Board and association dues','Errors and omissions insurance']],['mkt','Marketing',['Advertising and online','Print, signs and mailers','Website and social']],['car','Vehicle and travel',['Car payment or lease','Fuel, insurance and parking']],['tech','Tech and office',['Phone and data','CRM and software','Office and supplies']],['team','Team',['Assistant or transaction coordinator']],['care','Client care',['Closing gifts','Client events']],['edu','Professional development',['Courses and coaching','Conferences']],['per','Listing costs, per listing',['Photos and video','Staging','Signage and other']]];
+const COMMIT=['Review my pipeline every Monday morning','Call five past clients every week','Offer every past client an annual home value review','Send a monthly market update to my whole database','Check in with each referral partner once a quarter','Have every buyer\'s financing reviewed by a mortgage professional before we write an offer','Hold an open house at least twice a month'];
+const LISTS={obst:[['a','Obstacle','text'],['b','Who or what removes it','text']],team:[['a','Name','text'],['b','Role','text'],['c','The one number they own','text']],acct:[['a','Name','text'],['b','Email','email'],['c','How often you meet','text']],own:[['a','Commitment','text']]};
+const AUTO=['lmix','c_appt','c_sold','c_buy','c_fell','c_src',...TYPES.flatMap(([k])=>['m_'+k,'p_'+k,'k_'+k])];
+const SAMPLE={name:'',ly_listings:8,ly_buyers:10,ly_volume:18400000,ly_gci:249000,ly_det:4,ly_twn:5,ly_apt:9,ly_oth:0,ly_appts:16,ly_taken:10,ly_consults:20,ly_db:350,ly_sources:6,ly_fell:1,mx_sphere:30,mx_past:30,mx_open:10,mx_online:15,mx_farm:5,mx_social:10,r1:3.22,r2:1.15,split:20,cap:25000,desk:0,txfee:250,rf_share:10,rf_rate:25,goal:180000,pending:2,tax:30,weeks:48,c_conv:10,touch:12,lag:12};
+const SAMPLECOST={lic:[1500,1500,500],mkt:[6000,3000,3000],car:[6000,3000],tech:[1200,1200,600],team:[6000],care:[2000,1000],edu:[1500,1000],per:[800,500,200]};
+const BLANK={weeks:48,c_conv:10,touch:12,lag:12};
+const blankList=k=>[Object.fromEntries(LISTS[k].map(([f])=>[f,'']))];
+function fresh(sample){
+  const costs=[];BUCKETS.forEach(([b,,ls])=>ls.forEach((l,i)=>costs.push({b,l,a:sample?SAMPLECOST[b][i]:'',c:false})));
+  return{v:Object.assign({},sample?SAMPLE:BLANK),man:{},mode:'c',checks:[],costs,prios:[0,1,2].map(()=>({t:'',n:'',s:['','','','','']})),lists:{obst:blankList('obst'),team:blankList('team'),acct:blankList('acct'),own:blankList('own')},step:0,sample:!!sample};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(window.claude?.hot?.data?.S)S=window.claude.hot.data.S;
+if(!S||!S.v||!S.costs)S=fresh(true);
+window.claude?.hot?.snapshot?.(()=>({S}));
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const n=id=>{const x=parseFloat(S.v[id]);return isFinite(x)?x:0};
+const $$=x=>'$'+Math.round(x).toLocaleString('en-CA');
+const num=(x,d=0)=>isFinite(x)?x.toLocaleString('en-CA',{maximumFractionDigits:d}):'-';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=([id,l])=>`<div><label for="${id}">${l}</label><input type="number" id="${id}" min="0"></div>`;
+
+$('mixGrid').innerHTML=MIX.map(field).join('');
+$('lyTypes').innerHTML=TYPES.map(([k,l])=>field(['ly_'+k,l])).join('');
+const chip=k=>`<button type="button" class="chip" data-reset="${k}" hidden>auto</button>`;
+$('typeT').innerHTML=TYPES.map(([k,l])=>`<tr><td>${l}</td><td><input type="number" id="m_${k}" min="0" max="100" aria-label="${l} share">${chip('m_'+k)}</td><td><input type="number" id="p_${k}" min="0" step="1000" aria-label="${l} price">${chip('p_'+k)}</td><td><input type="number" id="k_${k}" min="0" step="10" aria-label="${l} commission per end">${chip('k_'+k)}</td></tr>`).join('')+'<tr class="tot"><td>Weighted average</td><td id="t_mix"></td><td id="t_price"></td><td id="t_cps"></td></tr>';
+$('checks').innerHTML=COMMIT.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-ck="${i}">${esc(c)}</label>`).join('');
+
+const steps=[...document.querySelectorAll('section.step')];
+$('tabs').innerHTML=steps.map((s,i)=>`<button type="button" data-go="${i}">${i+1}. ${s.dataset.title}</button>`).join('');
+function go(i){S.step=i;if(i===6&&typeof paperHTML==='function')$('preview').innerHTML=paperHTML(model());steps.forEach((s,j)=>s.classList.toggle('on',j===i));document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));save()}
+
+const lyEnds=()=>n('ly_listings')+n('ly_buyers');
+function autos(){
+  const E=lyEnds(),a={};
+  const lt=TYPES.reduce((t,[k])=>t+n('ly_'+k),0);
+  TYPES.forEach(([k,,p,m])=>{
+    a['m_'+k]=lt?Math.round(n('ly_'+k)/lt*100):m;
+    a['p_'+k]=p||'';
+    const pr=S.man['p_'+k]?n('p_'+k):p;
+    a['k_'+k]=pr?Math.round(Math.min(pr,100000)*n('r1')/100+Math.max(pr-100000,0)*n('r2')/100):'';
+  });
+  a.lmix=E?Math.round(n('ly_listings')/E*100):50;
+  a.c_appt=n('ly_appts')?Math.min(100,Math.round(n('ly_taken')/n('ly_appts')*100)):50;
+  a.c_sold=n('ly_taken')?Math.min(100,Math.round(n('ly_listings')/n('ly_taken')*100)):85;
+  a.c_buy=n('ly_consults')?Math.min(100,Math.round(n('ly_buyers')/n('ly_consults')*100)):50;
+  a.c_fell=E?Math.round(n('ly_fell')/(E+n('ly_fell'))*100):0;
+  a.c_src=n('ly_sources')?Math.round(E*n('mx_past')/100/n('ly_sources')*10)/10:1;
+  AUTO.forEach(k=>{
+    if(!S.man[k])S.v[k]=a[k]??'';
+    const el=$(k);if(el){el.classList.toggle('auto',!S.man[k]);if(document.activeElement!==el)el.value=S.v[k]??''}
+    const c=document.querySelector(`[data-reset="${k}"]`);if(c)c.hidden=!S.man[k];
+  });
+}
+function weighted(){
+  const tm=TYPES.reduce((t,[k])=>t+n('m_'+k),0);
+  const W=TYPES.map(([k,l])=>({k,l,w:tm?n('m_'+k)/tm:0,p:n('p_'+k),c:n('k_'+k)}));
+  return{tm,W,price:W.reduce((t,x)=>t+x.w*x.p,0),cps:W.reduce((t,x)=>t+x.w*x.c,0)};
+}
+const costSum=b=>S.costs.filter(c=>c.b===b).reduce((t,c)=>t+(parseFloat(c.a)||0),0);
+function plan(){
+  const w=weighted(),cps=w.cps,split=n('split')/100,cap=n('cap'),tx=n('txfee'),lm=n('lmix')/100,rf=n('rf_share')/100*n('rf_rate')/100;
+  const fixed=BUCKETS.filter(([b])=>b!=='per').reduce((t,[b])=>t+costSum(b),0);
+  const per=costSum('per'),desk=n('desk')*12;
+  const goal=n('goal')*(S.mode==='s'?1.5:1);
+  const at=k=>{const g=k*cps;const ref=g*rf;const br=cap>0?Math.min((g-ref)*split,cap):(g-ref)*split;const fees=k*tx+desk;const prep=k*lm*per;return{k,g,ref,br,fees,prep,fixed,net:g-ref-br-fees-prep-fixed}};
+  let r=null,warn='';
+  if(cps<=0)warn='Add your commission rates or commission per end in step 2 to see what the goal requires.';
+  else if(at(3000).net<goal)warn='At these numbers the goal is out of reach: each end costs more than it earns. Check your split, fees and costs in step 2.';
+  else{let lo=0,hi=3000;for(let i=0;i<60;i++){const m=(lo+hi)/2;at(m).net>=goal?hi=m:lo=m}r=at(Math.max(Math.ceil(hi-1e-9),goal>0?1:0))}
+  return{r,warn,goal,w,lm};
+}
+function funnel(P){
+  const r=P.r;if(!r)return null;
+  const K=r.k,pend=Math.min(n('pending'),K),NEW=K-pend,LS=NEW*P.lm,BS=NEW-LS,fall=1-Math.min(.9,n('c_fell')/100);
+  const accL=LS/fall,accB=BS/fall,taken=accL/Math.max(.01,n('c_sold')/100),appts=taken/Math.max(.01,n('c_appt')/100),cons=accB/Math.max(.01,n('c_buy')/100),convs=(appts+cons)*n('c_conv');
+  return{K,pend,NEW,LS,BS,taken,appts,cons,convs,wk:Math.max(1,n('weeks'))};
+}
+
+function renderList(k){
+  const box=$('l_'+k),L=S.lists[k];
+  if(box.dataset.n===String(L.length))return;
+  box.innerHTML=L.map((it,i)=>`<div class="rep"><div class="head">${LISTS[k].map(([f,l,t])=>`<div><label for="l_${k}_${i}_${f}">${l}</label>${k==='obst'?`<textarea id="l_${k}_${i}_${f}" data-l="${k}" data-i="${i}" data-f="${f}"></textarea>`:`<input type="${t}" id="l_${k}_${i}_${f}" data-l="${k}" data-i="${i}" data-f="${f}">`}</div>`).join('')}${L.length>1?`<button type="button" class="x" data-dell="${k}" data-i="${i}">Remove</button>`:''}</div></div>`).join('');
+  box.dataset.n=L.length;
+  L.forEach((it,i)=>LISTS[k].forEach(([f])=>$(`l_${k}_${i}_${f}`).value=it[f]??''));
+}
+function renderBuckets(){
+  const box=$('buckets');
+  if(box.dataset.n!==String(S.costs.length)){
+    const open=[...box.querySelectorAll('details[open]')].map(d=>d.dataset.b);
+    box.innerHTML=BUCKETS.map(([b,l])=>`<details class="bucket" data-b="${b}"${open.includes(b)?' open':''}><summary>${l}<span id="bs_${b}"></span></summary><div class="in">${S.costs.map((c,i)=>c.b!==b?'':`<div class="line">${c.c?`<input type="text" id="cl${i}" data-c="${i}" data-f="l" aria-label="Cost name" placeholder="What is it?">`:`<span class="lbl">${esc(c.l)}</span>`}<input type="number" id="ca${i}" data-c="${i}" data-f="a" min="0" step="50" aria-label="${esc(c.l||'Custom cost')} amount">${c.c?`<button type="button" class="x" data-delc="${i}">Remove</button>`:'<span></span>'}</div>`).join('')}<button type="button" class="add" data-addc="${b}">Add a line</button></div></details>`).join('')+'<div class="bucket"><div class="line" style="padding:12px 14px;margin:0;font-weight:600"><span>Fixed costs for the year</span><span id="bs_all" style="text-align:right"></span><span></span></div></div>';
+    box.dataset.n=S.costs.length;
+    S.costs.forEach((c,i)=>{$('ca'+i).value=c.a;if(c.c)$('cl'+i).value=c.l});
+  }
+  BUCKETS.forEach(([b])=>$('bs_'+b).textContent=$$(costSum(b))+(b==='per'?' per listing':''));
+  $('bs_all').textContent=$$(BUCKETS.filter(([b])=>b!=='per').reduce((t,[b])=>t+costSum(b),0));
+}
+
+function render(){
+  autos();
+  const E=lyEnds();
+  $('o_lyprice').textContent=E&&n('ly_volume')?$$(n('ly_volume')/E):'Add ends and volume';
+  $('o_lycps').textContent=E&&n('ly_gci')?$$(n('ly_gci')/E):'Add ends and GCI';
+  const lt=TYPES.reduce((t,[k])=>t+n('ly_'+k),0);
+  $('lyTypeNote').textContent=lt?(lt===E?`Matches your ${num(E)} ends.`:`These add to ${num(lt)}, but you closed ${num(E)} ends. Worth reconciling.`):'Optional, but it sets your 2027 mix in step 2.';
+  const mix=MIX.reduce((t,[id])=>t+n(id),0);
+  $('mixNote').textContent=mix===100?'Adds to 100%.':`Adds to ${num(mix,1)}%. Aim for 100%.`;
+  $('sampleBar').hidden=!S.sample;
+  renderBuckets();
+
+  const P=plan(),r=P.r,F=funnel(P),w=P.w;
+  $('t_mix').textContent=num(w.tm)+'%';$('t_price').textContent=$$(w.price);$('t_cps').textContent=$$(w.cps);
+  $('goalWarn').hidden=!P.warn;$('goalWarn').querySelector('p').textContent=P.warn;
+  const taxA=r?r.net*n('tax')/100:0;
+  const rows=r?[['Ends to close',num(r.k)+(F.pend?` (${num(F.pend)} already firm)`:'')],...w.W.filter(x=>x.w>0).map(x=>['&nbsp;&nbsp;'+esc(x.l),num(r.k*x.w,1)]),['Sales volume',$$(r.k*w.price)],['Gross commission (GCI)',$$(r.g)],['Referral fees paid out',$$(r.ref)],['Paid to your brokerage',$$(r.br+r.fees)],['Business costs, including listing costs',$$(r.fixed+r.prep)],['Your take-home, before tax',$$(r.net)],['Set aside for tax and CPP',$$(taxA)+` (${$$(taxA/12)} a month)`],['Yours to spend, after tax',$$(r.net-taxA)]]:[];
+  $('goalTable').innerHTML=rows.map(([a,b])=>`<tr${a.startsWith('Your take')?' style="font-weight:600"':''}><td>${a}</td><td>${b}</td></tr>`).join('');
+
+  $('hero').innerHTML=r?heroHTML(model()):'';
+  $('strip').innerHTML=r?`<b>${$$(P.goal)}</b><span>take-home goal, ${S.mode==='s'?'stretch':'committed'}</span><span>${num(r.k)} ends &middot; ${$$(r.g)} GCI</span>`:'<span>Set your goal in step 3 and it appears here.</span>';
+  $('m_c').setAttribute('aria-pressed',S.mode==='c');$('m_s').setAttribute('aria-pressed',S.mode==='s');
+
+  const pe=$('prios');
+  if(pe.dataset.n!==String(S.prios.length)){
+    pe.innerHTML=S.prios.map((q,i)=>`<div class="rep prio"><div class="head"><div><label for="p${i}t">Priority ${i+1}</label><input type="text" id="p${i}t" data-p="${i}" data-f="t"></div><div><label for="p${i}n">Ends</label><input type="number" id="p${i}n" data-p="${i}" data-f="n" min="0"></div>${S.prios.length>1?`<button type="button" class="x" data-delp="${i}">Remove</button>`:'<span></span>'}</div><ol>${q.s.map((x,j)=>`<li><input type="text" id="p${i}s${j}" data-p="${i}" data-f="s" data-j="${j}" aria-label="Priority ${i+1}, action ${j+1}"></li>`).join('')}</ol></div>`).join('');
+    pe.dataset.n=S.prios.length;
+    S.prios.forEach((q,i)=>{$(`p${i}t`).value=q.t;$(`p${i}n`).value=q.n;q.s.forEach((x,j)=>$(`p${i}s${j}`).value=x)});
+  }
+  $('addPrio').hidden=S.prios.length>=3;
+  const ps=S.prios.reduce((t,q)=>t+(parseFloat(q.n)||0),0);
+  $('prioSum').textContent=r?`${num(ps)} of ${num(r.k)} ends allocated.`:'';
+
+  if(F){
+    const B=[['New ends to close',F.NEW],['Listing ends',F.LS],['Buyer ends',F.BS],['Listings to take',F.taken],['Listing appointments',F.appts],['Buyer consultations',F.cons],['Conversations',F.convs]];
+    $('brk').innerHTML=B.map(([l,v])=>`<tr><td>${l}</td><td>${num(v,1)}</td><td>${num(v/4,1)}</td><td>${num(v/12,1)}</td><td>${num(v/F.wk,1)}</td></tr>`).join('');
+  }else $('brk').innerHTML='';
+  const lag=n('lag');
+  $('lagNote').hidden=!(F&&lag);
+  if(F&&lag)$('lagNote').innerHTML=`<h4>Your first quarter is being decided now</h4><p>It takes you about <strong>${num(lag)} weeks</strong> to get from a first conversation to a completion. So the deals that complete in the first ${num(Math.min(lag,52))} weeks of 2027 come from conversations you have <strong>in late 2026</strong>. If those aren't happening now, the first quarter is already light.</p>`;
+  if(F)$('how').innerHTML=[['New ends to close',`${num(r.k)} ends needed, less ${num(F.pend)} already firm`],['Listing ends',`new ends × ${num(n('lmix'))}% that are listings`],['Listings to take',`listing ends, plus ${num(n('c_fell'))}% for deals that collapse, ÷ ${num(n('c_sold'))}% of listings that sell`],['Listing appointments',`listings to take ÷ ${num(n('c_appt'))}% of appointments that become listings`],['Buyer consultations',`buyer ends, plus ${num(n('c_fell'))}% for collapses, ÷ ${num(n('c_buy'))}% of consultations that close`],['Conversations',`(listing appointments + buyer consultations) × ${num(n('c_conv'),1)} conversations per appointment`],['Quarter, month, week',`the year ÷ 4, ÷ 12 and ÷ ${num(F.wk)} working weeks`]].map(([a,b])=>`<li><b>${a}</b> = ${b}</li>`).join('');
+  const refN=F?F.NEW*n('mx_past')/100:0,src=n('c_src')>0?Math.ceil(refN/n('c_src')):0,touches=n('ly_db')*n('touch')/Math.max(1,n('weeks'));
+  $('refT').innerHTML=[['New ends expected from past clients and referrals',num(refN,1),`New ends × ${num(n('mx_past'))}%, the share of last year's deals that came from past clients and referrals (step 1).`],['Ends per referral source per year',num(n('c_src'),1),`Last year: ${num(lyEnds())} ends × ${num(n('mx_past'))}% ÷ ${num(n('ly_sources'))} active sources. Change it in the box above.`],['Active referral sources needed',num(src),`Ends expected from referrals ÷ ends per source, rounded up. You had ${num(n('ly_sources'))} last year.`],['Database touches per week',num(touches),`${num(n('ly_db'))} people in your database × ${num(n('touch'))} touches a year ÷ ${num(n('weeks'))} working weeks. A touch is any call, note, email or visit.`]].map(([a,b,c])=>`<tr><td>${a}<div class="note">${c}</div></td><td>${b}</td></tr>`).join('');
+
+  $('a_status').textContent=S.mode==='s'?'Stretch':'Committed';
+  $('a_goal').textContent=$$(P.goal);
+  if(r&&r.g>0){
+    const parts=[['Take-home',r.net,'#97CA3D'],['Brokerage and referral fees',r.br+r.fees+r.ref,'#ffffff'],['Costs',r.fixed+r.prep,'#8B8889']];
+    $('a_bar').innerHTML=parts.map(([l,v,c])=>`<div style="width:${Math.max(0,v/r.g*100)}%;background:${c}" title="${l}"></div>`).join('');
+    $('a_leg').innerHTML=parts.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} ${num(v/r.g*100)}%</span>`).join('')+'<span>of GCI</span>';
+  }else{$('a_bar').innerHTML='';$('a_leg').textContent=''}
+  $('a_dl').innerHTML=(r?[['GCI needed',$$(r.g)],['Ends',`${num(r.k)} (${num(F.pend)} firm, ${num(F.NEW)} new)`],['Sales volume',$$(r.k*w.price)],['Referral sources needed',num(src)]]:[['Plan','Add numbers in steps 1 to 3']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('a_wk').innerHTML=F?weekly(F).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join(''):'';
+  if(S.step===6)$('preview').innerHTML=paperHTML(model());
+  ['obst','team','acct','own'].forEach(renderList);
+  save();
+}
+
+function load(){
+  document.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{
+    if(el.dataset.p!==undefined||el.dataset.ck!==undefined||el.dataset.c!==undefined||el.dataset.l!==undefined)return;
+    el.value=S.v[el.id]??'';
+  });
+  COMMIT.forEach((c,i)=>$('ck'+i).checked=S.checks.includes(i));
+  ['prios','buckets','l_obst','l_team','l_acct','l_own'].forEach(id=>$(id).dataset.n='');
+}
+
+document.addEventListener('input',e=>{
+  const el=e.target,d=el.dataset;
+  if(d.p!==undefined){const q=S.prios[+d.p];if(d.f==='s')q.s[+d.j]=el.value;else q[d.f]=el.value}
+  else if(d.ck!==undefined){const i=+d.ck;S.checks=S.checks.filter(x=>x!==i);if(el.checked)S.checks.push(i)}
+  else if(d.c!==undefined){S.costs[+d.c][d.f]=el.value;if(S.sample&&d.f==='a')S.sample=false}
+  else if(d.l!==undefined){S.lists[d.l][+d.i][d.f]=el.value}
+  else if(el.id){S.v[el.id]=el.value;if(AUTO.includes(el.id))S.man[el.id]=el.value!=='';if(S.sample&&el.id!=='name'&&el.id!=='why')S.sample=false}
+  render();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.go!==undefined){go(+d.go);if(t.closest('.pager'))document.querySelector('nav.steps').scrollIntoView({block:'start'})}
+  if(d.reset){delete S.man[d.reset];render()}
+  if(d.delp!==undefined){S.prios.splice(+d.delp,1);$('prios').dataset.n='';render()}
+  if(d.addc){const i=S.costs.length;S.costs.push({b:d.addc,l:'',a:'',c:true});render();$('cl'+i)?.focus()}
+  if(d.delc!==undefined){S.costs.splice(+d.delc,1);render()}
+  if(d.addl){S.lists[d.addl].push(blankList(d.addl)[0]);render();$(`l_${d.addl}_${S.lists[d.addl].length-1}_a`)?.focus()}
+  if(d.dell){S.lists[d.dell].splice(+d.i,1);$('l_'+d.dell).dataset.n='';render()}
+});
+$('addPrio').onclick=()=>{if(S.prios.length<3){S.prios.push({t:'',n:'',s:['','','','','']});render()}};
+$('m_c').onclick=()=>{S.mode='c';render()};
+$('m_s').onclick=()=>{S.mode='s';render()};
+const wipe=()=>{S=fresh(false);load();go(0);render()};
+$('blank').onclick=wipe;
+
+const mil=x=>x>=1e6?'$'+(x/1e6).toLocaleString('en-CA',{maximumFractionDigits:1})+'M':$$(x);
+const rate=(v,wk)=>v/wk>=1?[num(v/wk,1),'a week']:[num(v/12,1),'a month'];
+function weekly(F){return[[F.convs,'conversations'],[F.appts,'listing appointments'],[F.cons,'buyer consultations']].map(([v,l])=>{const[a,b]=rate(v,F.wk);return[a,`${l} ${b}`]})}
+function model(){
+  const P=plan(),r=P.r,F=funnel(P),w=P.w,nm=(S.v.name||'').trim(),why=(S.v.why||'').trim().replace(/\.$/,'');
+  const M={name:nm,mode:S.mode==='s'?'stretch':'committed',goal:P.goal,r,F,w};
+  if(!r)return M;
+  const taxA=r.net*n('tax')/100;
+  M.parts=[[`${nm?nm+', in':'In'} 2027 I will close `,0],[`${num(r.k)} ends`,1],[', about ',0],[$$(r.k*w.price),1],[' in volume and ',0],[`${$$(r.g)} in GCI`,1],[', to take home ',0],[$$(r.net),1],[' before tax',0],[why?', because '+why:'',0],['.',0]];
+  M.statement=M.parts.map(x=>x[0]).join('');
+  M.figs=[['Ends to close',num(r.k)],['Gross commission',$$(r.g)],['Sales volume',mil(r.k*w.price)],['After tax',$$(r.net-taxA)]];
+  M.weekly=weekly(F);
+  M.money=[['Gross commission (GCI)',$$(r.g)],['Referral fees paid out','-'+$$(r.ref)],['Paid to your brokerage','-'+$$(r.br+r.fees)],['Business costs, including listing costs','-'+$$(r.fixed+r.prep)],['Take-home, before tax',$$(r.net),1],[`Set aside for tax and CPP (${num(n('tax'))}%)`,`${$$(taxA)}, or ${$$(taxA/12)} a month`],['Yours to spend, after tax',$$(r.net-taxA),1]];
+  M.mix=w.W.filter(x=>x.w>0).map(x=>[x.l,num(r.k*x.w,1),$$(x.p),$$(x.c)]);
+  M.funnel=[['Ends already firm',num(F.pend)],['New ends to close',num(F.NEW)],['Listings to take',num(F.taken,1)],['Listing appointments',num(F.appts,1)],['Buyer consultations',num(F.cons,1)],['Conversations',num(F.convs)]];
+  M.prios=S.prios.filter(q=>q.t||q.s.some(Boolean)).map(q=>({t:q.t||'Untitled priority',n:q.n,s:q.s.filter(Boolean)}));
+  M.obst=S.lists.obst.filter(o=>o.a).map(o=>o.a+(o.b?` (removed by: ${o.b})`:''));
+  M.team=S.lists.team.filter(o=>o.a||o.b).map(o=>[o.a,o.b].filter(Boolean).join(', ')+(o.c?`: owns ${o.c}`:''));
+  M.acct=S.lists.acct.filter(o=>o.a).map(o=>o.a+(o.c?`, ${o.c}`:'')).concat(S.v.checkin?[`Weekly check-in: ${S.v.checkin}`]:[],S.v.reviews?[`Quarterly reviews: ${S.v.reviews}`]:[]);
+  M.commits=S.checks.slice().sort((a,b)=>a-b).map(i=>COMMIT[i]).concat(S.lists.own.filter(o=>o.a).map(o=>o.a));
+  return M;
+}
+function heroHTML(M){
+  return `<div class="k">Your 2027 commitment, ${M.mode}</div><div class="num">${$$(M.r.net)}</div><p>${M.parts.map(([t,b])=>b?`<strong>${esc(t)}</strong>`:esc(t)).join('')}</p><div class="figs">${M.figs.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+}
+const ul=(a,tag='ul')=>`<${tag}>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`;
+function paperHTML(M){
+  const head=`<div class="ph"><div><b>2027 Business Plan</b><span>${esc(M.name||'Your name goes here')}</span></div><div class="pc"><strong>Chris Wilson, Mortgage Broker</strong><br>BRX Mortgage<br>(604) 841-9492<br>chris@chriswilsonmb.com</div></div>`;
+  if(!M.r)return `<div class="paper">${head}<div class="pb"><p style="margin:20px 0">Add your numbers in steps 1 to 3 and your plan appears here.</p></div></div>`;
+  const tbl=(R)=>`<table><tbody>${R.map(([a,b,bold])=>`<tr${bold?' class="b"':''}><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
+  let h=`<div class="hero">${heroHTML(M)}</div>`;
+  h+=`<h4>Your activity targets</h4><div class="pfigs">${M.weekly.map(([v,l])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+  h+=`<h4>The year in numbers</h4>${tbl(M.funnel)}`;
+  h+=`<h4>How the money works</h4>${tbl(M.money)}`;
+  if(M.mix.length)h+=`<h4>Ends by property type</h4><div class="scroll"><table><thead><tr><th>Type</th><th>Ends</th><th>Avg price</th><th>Per end</th></tr></thead><tbody>${M.mix.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(M.prios.length)h+=`<h4>1-3-5</h4>${M.prios.map((q,i)=>`<div class="pr">${i+1}. ${esc(q.t)}${q.n?` (${esc(q.n)} ends)`:''}</div>${q.s.length?ul(q.s,'ol'):''}`).join('')}`;
+  if(M.obst.length)h+=`<h4>Obstacles</h4>${ul(M.obst)}`;
+  if(M.team.length)h+=`<h4>Team</h4>${ul(M.team)}`;
+  if(M.acct.length)h+=`<h4>Accountability</h4>${ul(M.acct)}`;
+  if(M.commits.length)h+=`<h4>Commitments</h4>${ul(M.commits)}`;
+  return `<div class="paper">${head}<div class="pb">${h}</div><div class="pf">Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.</div></div>`;
+}
+function buildPdf(M){
+  const d=new window.jspdf.jsPDF({unit:'pt',format:'letter'});
+  const W=612,H=792,X=48,CW=W-2*X,CH=[36,32,33],GR=[151,202,61],GY=[95,91,92];
+  let y=0;
+  const need=h=>{if(y+h>H-56){d.addPage();y=56}};
+  const font=(st,sz,c)=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...c)};
+  const h2=t=>{need(44);y+=8;font('bold',13,CH);d.text(t,X,y);d.setDrawColor(...GR);d.setLineWidth(2);d.line(X,y+6,X+48,y+6);y+=24};
+  const rows=R=>R.forEach(([a,b,bold])=>{need(19);font(bold?'bold':'normal',10,CH);d.text(String(a),X,y);d.text(String(b),W-X,y,{align:'right'});d.setDrawColor(227,230,222);d.setLineWidth(.5);d.line(X,y+6,W-X,y+6);y+=19});
+  const list=(A,num)=>A.forEach((t,i)=>{font('normal',10,CH);const L=d.splitTextToSize(t,CW-18);need(L.length*14+4);d.text(num?`${i+1}.`:'-',X+4,y);d.text(L,X+18,y);y+=L.length*14+4});
+  const boxes=B=>{const n=B.length,bw=(CW-(n-1)*8)/n;need(58);B.forEach(([v,l],i)=>{const x=X+i*(bw+8);d.setFillColor(242,245,236);d.rect(x,y,bw,50,'F');font('bold',15,CH);d.text(String(v),x+10,y+22);font('normal',8.5,GY);d.text(d.splitTextToSize(String(l),bw-16),x+10,y+36)});y+=62};
+  d.setFillColor(...CH);d.rect(0,0,W,96,'F');d.setFillColor(...GR);d.rect(0,96,W,5,'F');
+  font('bold',22,[255,255,255]);d.text('2027 Business Plan',X,46);font('normal',11,[207,203,204]);if(M.name)d.text(M.name,X,68);
+  font('bold',10,[255,255,255]);d.text('Chris Wilson, Mortgage Broker',W-X,32,{align:'right'});font('normal',9.5,[207,203,204]);d.text(['BRX Mortgage','(604) 841-9492','chris@chriswilsonmb.com'],W-X,47,{align:'right'});
+  y=124;
+  const SL=(font('normal',11.5,CH),d.splitTextToSize(M.statement,CW-44)),bh=96+SL.length*15;
+  d.setFillColor(...CH);d.rect(X,y,CW,bh,'F');d.setFillColor(...GR);d.rect(X,y,7,bh,'F');
+  font('normal',9.5,[185,180,181]);d.text(`Your 2027 commitment, ${M.mode}`,X+24,y+24);
+  font('bold',34,GR);d.text($$(M.r.net),X+24,y+62);
+  font('normal',11.5,[255,255,255]);d.text(SL,X+24,y+86);
+  y+=bh+16;
+  boxes(M.figs.map(([l,v])=>[v,l]));
+  h2('Your activity targets');boxes(M.weekly);
+  h2('The year in numbers');rows(M.funnel);
+  h2('How the money works');rows(M.money);
+  if(M.mix.length){h2('Ends by property type');rows(M.mix.map(r=>[r[0],`${r[1]} ends, avg ${r[2]}, ${r[3]} per end`]))}
+  if(M.prios.length){h2('1-3-5');M.prios.forEach((q,i)=>{need(30);font('bold',10.5,CH);d.text(`${i+1}. ${q.t}${q.n?` (${q.n} ends)`:''}`,X,y);y+=16;list(q.s,true);y+=4})}
+  if(M.obst.length){h2('Obstacles');list(M.obst)}
+  if(M.team.length){h2('Team');list(M.team)}
+  if(M.acct.length){h2('Accountability');list(M.acct)}
+  if(M.commits.length){h2('Commitments');list(M.commits)}
+  const pages=d.getNumberOfPages();
+  for(let i=1;i<=pages;i++){d.setPage(i);font('normal',8,GY);d.text(['Prepared with Chris Wilson, Mortgage Broker, BRX Mortgage. (604) 841-9492, chris@chriswilsonmb.com','Market figures from Greater Vancouver Realtors, November 2026. A planning aid, not financial or tax advice.'],X,H-32);d.text(`${i} / ${pages}`,W-X,H-26,{align:'right'})}
+  return d;
+}
+let DL=null;
+(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=null}})();
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
+$('download').onclick=async()=>{
+  const M=model();
+  if(!M.r){toast('Add your numbers in steps 1 to 3 first.');return}
+  if(!window.jspdf){toast('The PDF maker did not load. Check your connection and try again.');return}
+  const fn=`2027-business-plan${M.name?'-'+M.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):''}.pdf`;
+  const blob=buildPdf(M).output('blob');
+  if(DL){try{await DL.save({filename:fn,data:blob});toast('Plan saved.');return}catch(e){return}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  $('dlNote').textContent='If nothing downloaded, your browser may be blocking downloads from this page.';
+};
+const clearRow=()=>{$('clearRow').innerHTML='<span>Your answers are saved in this browser only.</span><button type="button" id="clearAsk">Clear my answers</button>';$('clearAsk').onclick=askClear};
+function askClear(){$('clearRow').innerHTML='<span>Clear every answer and start a blank plan? This cannot be undone.</span><button type="button" class="yes" id="clearYes">Yes, clear everything</button><button type="button" id="clearNo">Keep my plan</button>';$('clearYes').onclick=()=>{clearRow();wipe()};$('clearNo').onclick=clearRow}
+$('clearAsk').onclick=askClear;
+
+load();go(S.step||0);render();
+
+}
+</script>
+</body>
+</html>
